@@ -886,10 +886,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     <button class="btn btn-primary btn-sm">Load</button>
                 `;
                 
-                card.addEventListener('click', () => {
+                card.addEventListener('click', async () => {
                     if (confirm('Load this draft? Current unsaved data will be lost.')) {
-                        applyDraftData(draft);
-                        closeCloudModal();
+                        try {
+                            const btn = card.querySelector('button');
+                            btn.innerHTML = 'Loading...';
+                            
+                            // Fetch the actual JSON from Vercel Blob URL
+                            const jsonRes = await fetch(draft.url);
+                            if (!jsonRes.ok) throw new Error('Network error');
+                            const draftData = await jsonRes.json();
+                            
+                            applyDraftData(draftData);
+                            closeCloudModal();
+                        } catch(e) {
+                            console.error('Failed to load blob json:', e);
+                            alert('Failed to load draft data. It might have been deleted.');
+                        }
                     }
                 });
                 
