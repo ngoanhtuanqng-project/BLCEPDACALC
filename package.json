@@ -1,0 +1,16 @@
+{
+  "name": "epda-demo-app",
+  "version": "1.0.0",
+  "description": "Một ứng dụng web mẫu (Demo Standalone) độc lập hoàn toàn khỏi BLC Tools, nhưng **được nạp 100% dữ liệu gốc, công thức tariff và danh mục chi phí chính xác từ bộ dữ liệu `epdaData.js` của hệ thống BLC Marine Tools**!",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@upstash/redis": "^1.38.2"
+  }
+}

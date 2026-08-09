@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLC EPDA Calculator Demo - Modern Port Agency Disbursement UI</title>
+    <meta name="description" content="Hệ thống tính toán chi phí cảng vụ EPDA thế hệ mới với giao diện Dark Mode hiện đại, tích hợp trọn bộ dữ liệu bảng giá BLC.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="./icon.jpg">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <style>
+            input, select, button, textarea {
+                font-family: inherit;
+                font-size: inherit;
+            }
+        </style>
+        <!-- LEFT SIDEBAR NAVIGATION -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-box">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <!-- Ship Icon -->
+                        <path d="M2 21c.6.5 1.2.7 1.8.7 1.2 0 2.4-.4 3.5-.4 1.1 0 2.3.4 3.5.4 1.2 0 2.4-.4 3.5-.4 1.1 0 2.3.4 3.5.4 1.2 0 2.4-.4 3.4-.4.6 0 1.2.2 1.8.7" />
+                        <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9 1 5.3 1.62 6" />
+                        <path d="M12 10V3" />
+                        <path d="M8 7h8" />
+                        <path d="M10 4h4" />
+                    </svg>
+                </div>
+                <button id="toggle-sidebar-btn" class="icon-btn collapse-btn" title="Thu gọn sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#home" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Home</span>
+                </a>
+                <a href="#epda" class="nav-item active">
+                    <div class="active-glow"></div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    <span>EPDA calcul</span>
+                </a>
+                <a href="#agency" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    <span>Agency</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </a>
+                <a href="#products" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span>Products</span>
+                </a>
+                <a href="#settings" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="nav-item logout" title="Đăng ký hoặc rời khỏi">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main id="main-content" class="main-content">
+            <!-- TOP HEADER -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" style="display: none;" title="Toggle Menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <h1 id="page-title" data-i18n="app_title">Tính toán EPDA</h1>
+                    <span class="badge-status" data-i18n="badge_status">Dữ liệu chuẩn BLC Tools</span>
+                </div>
+                <div class="header-right">
+                    <!-- LANGUAGE TOGGLE -->
+                    <div class="lang-toggle-box" style="display:flex; align-items:center; gap:8px; margin-right: 16px;">
+                        <span style="font-size:12px; font-weight:600; color:var(--cyan-neon)">EN</span>
+                        <label class="switch-toggle master-switch">
+                            <input type="checkbox" id="toggle-lang">
+                            <span class="slider round"></span>
+                        </label>
+                        <span style="font-size:12px; font-weight:600; color:var(--text-muted)">VN</span>
+                    </div>
+
+                    <button class="icon-btn" title="Tài liệu Trợ giúp">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </button>
+                    <div class="notification-box">
+                        <button class="icon-btn" title="Thông báo cảng vụ">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            <span class="pulse-badge"></span>
+                        </button>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar-circle">BL</div>
+                        <span class="user-name">BLC Port Agent</span>
+                        <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- FILTER BAR -->
+            <section class="filter-bar">
+                <div class="filter-controls">
+                    <div class="input-group search-group">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                        <input type="text" id="filter-search" data-i18n-placeholder="search_placeholder" placeholder="Lọc chi phí, cảng vụ...">
+                    </div>
+
+                    <!-- BLC Port of Call selector -->
+                    <div class="select-group">
+                        <label data-i18n="port_of_call">Cảng Ghé (Port of Call)</label>
+                        <div class="select-wrapper">
+                            <select id="select-port">
+                                <option value="ptsc-dung-quat">PTSC Dung Quat Port</option>
+                                <option value="gemadept">Gemadept Dung Quat</option>
+                                <option value="hao-hung">Hao Hung Port</option>
+                                <option value="hoa-phat">Hoa Phat Iron & Steel Terminal</option>
+                                <option value="dung-quat-shipyard">Dung Quat Shipyard (DQSY)</option>
+                                <option value="anchorage">Dung Quat Anchorage Zone</option>
+                                <option value="other">Other Port Terminal</option>
+                            </select>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Purpose of Call -->
+                    <div class="select-group">
+                        <label data-i18n="purpose">Mục Đích (Purpose)</label>
+                        <div class="select-wrapper">
+                            <select id="select-purpose">
+                                <option value="discharging">Discharging (Dỡ hàng)</option>
+                                <option value="loading">Loading (Xếp hàng)</option>
+                                <option value="dry-docking">Dry Docking (Sửa chữa tàu)</option>
+                                <option value="anchoring">Anchoring (Neo trú chờ)</option>
+                            </select>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Bank Account -->
+                    <div class="select-group">
+                        <label data-i18n="bank_account">Tài khoản (Bank)</label>
+                        <div class="select-wrapper">
+                            <select id="select-bank-account">
+                                <option value="1">USD - Sacombank</option>
+                                <option value="0">VND - Sacombank</option>
+                                <option value="3">USD - Vietcombank</option>
+                                <option value="2">VND - Vietcombank</option>
+                            </select>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-add-item" class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span data-i18n="btn_add">Thêm Phí</span>
+                    </button>
+                    <button id="btn-export-pdf" class="btn btn-outline">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        <span data-i18n="btn_export">Xuất A4 PDF</span>
+                    </button>
+                    <button id="btn-load-draft" class="btn btn-outline" title="Tải bản nháp từ máy tính">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span data-i18n="btn_load_draft">Tải Bản Nháp</span>
+                    </button>
+                    <input type="file" id="input-load-draft" accept=".epda,.json" style="display: none;">
+                    <button id="btn-save-draft" class="btn btn-primary" title="Lưu bản nháp thành file">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        <span data-i18n="btn_save_draft">Lưu Bản Nháp</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- VESSEL PARTICULARS INPUT FORM -->
+            <section class="vessel-input-section">
+                <div class="input-grid">
+                    <div class="form-group-glow">
+                        <label data-i18n="vessel_name">Tên Tàu (Vessel Name)</label>
+                        <input type="text" id="input-vessel-name" value="MV 'OCEAN STAR'">
+                        <a href="#" id="link-vessel-finder" class="link-badge" title="Tìm trên VesselFinder" target="_blank">🔍 VF</a>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="vessel_type">Loại Tàu (Vessel Type)</label>
+                        <select id="input-vessel-type" class="glow-select">
+                            <option value="Bulk Carrier">Bulk Carrier</option>
+                            <option value="General Cargo">General Cargo</option>
+                            <option value="Oil/Chem Tanker">Oil/Chem Tanker</option>
+                            <option value="Container Ship">Container Ship</option>
+                            <option value="Ro-Ro Ship">Ro-Ro Ship</option>
+                            <option value="Offshore Vessel">Offshore Vessel</option>
+                        </select>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="flag">Quốc Tịch (Flag)</label>
+                        <input type="text" id="input-flag" value="PANAMA">
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="loa">Chiều Dài (LOA)</label>
+                        <input type="number" id="input-loa" value="180" min="0" step="0.1">
+                        <div class="input-badge">M</div>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="imo">Số IMO (IMO No.)</label>
+                        <input type="text" id="input-imo" value="9876543">
+                    </div>
+
+                    <div class="form-group-glow highlight-input">
+                        <label data-i18n="grt">Trọng tải (GRT)</label>
+                        <input type="number" id="input-grt" value="35000" min="0">
+                        <div class="input-badge">GT</div>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="berth_stay">Giờ nằm cầu (Berth Stay)</label>
+                        <input type="number" id="input-berth-hours" value="36" min="0">
+                        <div class="input-badge">HRS</div>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="anchorage">Giờ neo phao (Anchorage)</label>
+                        <input type="number" id="input-anchor-hours" value="12" min="0">
+                        <div class="input-badge">HRS</div>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="pilot_distance">K.cách Hoa tiêu (NM)</label>
+                        <input type="number" id="input-pilot-miles" value="5.0" step="0.1" min="0">
+                        <div class="input-badge">NM</div>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="num_holds">Số lượng Hầm (Holds)</label>
+                        <input type="number" id="input-holds" value="5" min="0" step="1">
+                        <div class="input-badge">Holds</div>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="fuel_consumed">Tiêu thụ Dầu (Fuel Cons.)</label>
+                        <input type="number" id="input-fuel-mts" value="150" min="0">
+                        <div class="input-badge">MTS</div>
+                    </div>
+                    <div class="form-group-glow">
+                        <label data-i18n="ex_rate">Tỷ Giá (Exchange Rate)</label>
+                        <input type="number" id="input-ex-rate" value="25000" min="0">
+                        <div class="input-badge">VND/USD</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN TABLE CARD -->
+            <section class="table-container-card">
+                <div class="table-card-header">
+                    <div class="title-group">
+                        <h2 data-i18n="table_title">Bảng Kê Chi Tiết EPDA</h2>
+                           <div class="category-tabs" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div class="tabs-scroll">
+                            <button class="tab-btn active" data-filter="all" data-i18n="cat_all">Tất cả</button>
+                            <button class="tab-btn" data-filter="port" data-i18n="cat_port">Cảng Vụ</button>
+                            <button class="tab-btn" data-filter="berth" data-i18n="cat_berth">Cầu Bến</button>
+                            <button class="tab-btn" data-filter="pilot" data-i18n="cat_pilot">Hoa Tiêu & Lai Dắt</button>
+                            <button class="tab-btn" data-filter="tugboat" data-i18n="cat_tugboat">Lai Dắt</button>
+                            <button class="tab-btn" data-filter="gasfree" data-i18n="cat_gasfree">Kiểm Dịch</button>
+                            <button class="tab-btn" data-filter="agency" data-i18n="cat_agency">Đại Lý</button>
+                            <button class="tab-btn" data-filter="customs" data-i18n="cat_customs">Hải Quan</button>
+                            <button class="tab-btn" data-filter="bunker" data-i18n="cat_bunker">Giám Định Nhiên Liệu</button>
+                            <button class="tab-btn" data-filter="fuel_tax" data-i18n="cat_fuel_tax">Thuế Nhiên Liệu</button>
+                            <button class="tab-btn" data-filter="fuel_deposit" data-i18n="cat_fuel_deposit">Ký Quỹ Nhiên Liệu</button>
+                        </div>
+                        <button id="btn-add-item" class="btn btn-primary" style="padding: 6px 12px; font-size: 13px; white-space: nowrap; margin-left: 10px;" data-i18n="add_item">+ Add Item</button>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="table-scroll-area">
+                    <table id="epda-table">
+                        <thead>
+                            <tr>
+                                <th class="col-toggle">
+                                    <div class="th-glow-box">
+                                        <span data-i18n="include_total">Bao Gồm<br>Vào Tổng</span>
+                                        <label class="switch-toggle master-switch" title="Chọn/Bỏ chọn tất cả">
+                                            <input type="checkbox" id="toggle-select-all" checked>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </th>
+                                <th class="col-desc"><span data-i18n="col_desc">Hạng Mục Phí (Description)</span> <svg class="sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5"/><path d="M7 9l5-5 5 5"/></svg></th>
+                                <th class="col-basis" data-i18n="col_basis">Công Thức Tính (Basis)</th>
+                                <th class="col-rate" data-i18n="col_tariff">Đơn Giá (Tariff Rate)</th>
+                                <th class="col-amount" data-i18n="col_amount">Est. Amount (USD)</th>
+                                <th class="col-amount-vnd" data-i18n="col_amount_vnd">EST. AMOUNT (VND)</th>
+                                <th class="col-status" data-i18n="col_status">Trạng thái & Phân loại</th>
+                                <th class="col-remarks" data-i18n="col_remarks">Ghi chú (Remarks)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="epda-tbody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TOTAL CARD MOVED INSIDE TABLE CONTAINER -->
+                <div id="floating-total-card" class="floating-total-card">
+                    <div class="neon-border-box">
+                        <div class="total-content-left">
+                            <div class="total-label-group">
+                                <span class="total-heading" data-i18n="print_total">Tổng Dự Toán EPDA</span>
+                                <span class="total-subheading" id="total-items-info">11 Active Items • 3 Excluded ($515.00 ref)</span>
+                            </div>
+                            <div class="total-amount-display">
+                                <span id="animated-total" class="currency-counter">$0.00</span>
+                                <span class="currency-unit">USD</span>
+                            </div>
+                        </div>
+                        <div class="total-action-right">
+                            <button id="btn-approve-epda" class="btn-approve">
+                                <span>APPROVE EPDA</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="footnote-bar">
+                        <p>*Note: Excluded items are for quotation reference only and not included in the final EPDA total.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- MODAL: CLOUD DRAFTS -->
+        <div id="modal-cloud-drafts" class="modal-overlay hidden">
+            <div class="modal-content" style="background: white; border-radius: 12px; max-width: 600px; width: 90%; margin: 5vh auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden;">
+                <div class="modal-header" style="background: linear-gradient(135deg, #0f172a, #1e293b); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="color: white; margin: 0; font-family: var(--font-heading); font-size: 18px;">Cloud Drafts (Vercel)</h3>
+                    <button class="btn-close" id="btn-close-cloud-modal" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer; line-height: 1;">&times;</button>
+                </div>
+                <div class="modal-body" style="padding: 20px; display: flex; flex-direction: column; gap: 15px; background: var(--bg-canvas); max-height: 60vh; overflow-y: auto;">
+                    <div id="cloud-drafts-list" style="display: flex; flex-direction: column; gap: 10px;">
+                        <!-- Drafts will be injected here -->
+                        <div style="text-align: center; color: var(--text-muted);">Loading drafts...</div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="padding: 15px 20px; background: var(--bg-card); border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 10px;">
+                    <button id="btn-cancel-cloud-modal" class="btn btn-secondary">Cancel</button>
+                    <button id="btn-refresh-cloud-drafts" class="btn btn-primary">Refresh</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: ADD CUSTOM FEE ITEM -->
+        <div id="modal-add-item" class="modal-overlay hidden">
+            <div class="modal-content" style="background: white; border-radius: 12px; max-width: 500px; width: 90%; margin: 5vh auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden;">
+                <div class="modal-header" style="background: linear-gradient(135deg, #0f172a, #1e293b); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <h3 data-i18n="add_item" style="color: white; margin: 0; font-family: var(--font-heading); font-size: 18px;">Add Custom Item</h3>
+                    <button class="btn-close" id="btn-close-add-modal" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer; line-height: 1;">&times;</button>
+                </div>
+                <div class="modal-body" style="padding: 20px; display: flex; flex-direction: column; gap: 15px; background: var(--bg-canvas);">
+                    <div class="form-group">
+                        <label data-i18n="col_status">Category</label>
+                        <input type="text" id="add-item-category" list="category-list" placeholder="Chọn hoặc nhập mới...">
+                        <datalist id="category-list">
+                            <option value="port">Port</option>
+                            <option value="berth">Berth</option>
+                            <option value="pilot">Pilot</option>
+                            <option value="tugboat">Tugboat</option>
+                            <option value="gasfree">Gas Free</option>
+                            <option value="agency">Agency</option>
+                            <option value="customs">Customs</option>
+                            <option value="bunker">Bunker</option>
+                            <option value="fuel_tax">Fuel Tax</option>
+                            <option value="fuel_deposit">Fuel Deposit</option>
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="col_desc">Description</label>
+                        <input type="text" id="add-item-desc" style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="col_basis">Basis & Formula</label>
+                        <input type="text" id="add-item-basis" style="width: 100%;">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>Amount</label>
+                            <input type="number" id="add-item-amount" value="0" style="width: 100%;">
+                        </div>
+                        <div class="form-group" style="width: 120px;">
+                            <label>Currency</label>
+                            <select id="add-item-currency" style="width: 100%;">
+                                <option value="USD">USD</option>
+                                <option value="VND">VND</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="col_remarks">Remarks</label>
+                        <input type="text" id="add-item-remarks" style="width: 100%;">
+                    </div>
+                </div>
+                <div class="modal-footer" style="padding: 15px 20px; background: var(--bg-card); border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 10px;">
+                    <button id="btn-cancel-add-modal" class="btn btn-secondary">Cancel</button>
+                    <button id="btn-confirm-add-item" class="btn btn-primary" data-i18n="add_item">Add Item</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: A4 PROFORMA INVOICE (Light Mode for client presentation) -->
+        <div id="modal-a4-preview" class="modal-overlay hidden">
+            <div class="modal-a4-wrapper">
+                <div class="a4-toolbar">
+                    <div class="a4-toolbar-group">
+                        <span class="toolbar-label">Zoom:</span>
+                        <button id="btn-zoom-out" class="toolbar-btn">-</button>
+                        <span id="zoom-level" class="toolbar-value">100%</span>
+                        <button id="btn-zoom-in" class="toolbar-btn">+</button>
+                    </div>
+                    <div class="a4-toolbar-group">
+                        <span class="toolbar-label">Font:</span>
+                        <select id="select-font-family" class="toolbar-select">
+                            <option value="'Times New Roman', 'Liberation Serif', serif">Times New Roman</option>
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Outfit', sans-serif">Outfit</option>
+                        </select>
+                        <button id="btn-font-dec" class="toolbar-btn">A-</button>
+                        <button id="btn-font-inc" class="toolbar-btn">A+</button>
+                    </div>
+                    <div class="a4-buttons">
+                        <button id="btn-export-png" class="btn btn-secondary" style="background: #3b82f6; color: white; border: none;">🖼️ Xuất PNG</button>
+                        <button id="btn-modal-export-pdf" class="btn btn-primary">📄 Xuất PDF</button>
+                        <button id="btn-close-a4" class="btn btn-secondary">Đóng</button>
+                    </div>
+                </div>
+                <!-- A4 PRINTABLE DOCUMENT -->
+                <div class="a4-sheet-container">
+                    <div id="a4-document" class="a4-sheet">
+                        <div style="text-align: center; border-bottom: 2px solid #003366; padding-bottom: 15px; margin-bottom: 20px;">
+                            <img src="header-logo.png" alt="BLC MARINE SERVICES" style="max-height: 110px; max-width: 100%;">
+                        </div>
+                    
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 style="font-family: 'Outfit', sans-serif; font-size: 26px; color: #111827; letter-spacing: 1px; margin: 0; font-weight: 800;">PROFORMA EPDA</h2>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 15px; color: #111827;">
+                        <div style="text-align: left;"><strong style="color: #475569;">Ref No:</strong> EPDA-DQ-2026-8891</div>
+                        <div style="text-align: right;"><strong style="color: #475569;">Date:</strong> <span id="print-date">06 Aug, 2026</span></div>
+                    </div>
+
+                    <div class="vessel-info-box">
+                        <h3 data-i18n="print_particulars">VESSEL & CALL PARTICULARS</h3>
+                        <table class="vessel-table" style="text-transform: uppercase;">
+                            <tbody>
+                                <tr>
+                                    <td><strong style="color: #475569;">Vessel Name:</strong> <span id="print-vessel-name">OCEAN STAR</span></td>
+                                    <td><strong style="color: #475569;">GRT:</strong> <span id="print-grt">35,000</span></td>
+                                    <td><strong style="color: #475569;">Type:</strong> <span id="print-type">BULK CARRIER</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong style="color: #475569;">Flag:</strong> <span id="print-flag">PANAMA</span></td>
+                                    <td><strong style="color: #475569;">LOA:</strong> <span id="print-loa">180</span></td>
+                                    <td><strong style="color: #475569;">IMO:</strong> <span id="print-imo">9876543</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong style="color: #475569;">Purpose:</strong> <span id="print-purpose">DISCHARGING</span></td>
+                                    <td><strong style="color: #475569;">Port:</strong> <span id="print-port">PTSC DUNG QUAT</span></td>
+                                    <td><strong style="color: #475569;">Ex. Rate:</strong> <span id="print-ex-rate">25,000</span> VND/USD</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bill-breakdown">
+                        <h3 data-i18n="print_inc">ESTIMATED DISBURSEMENT ACCOUNT (INCLUDED CHARGES)</h3>
+                        <table class="a4-grid-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;">No.</th>
+                                    <th style="width: 35%;" data-i18n="col_desc">Description (Hạng mục chi phí)</th>
+                                    <th data-i18n="col_basis">Basis & Formula</th>
+                                    <th style="text-align: right;" data-i18n="col_amount">Amount (USD)</th>
+                                    <th style="text-align: right; width: 15%;" data-i18n="col_amount_vnd">Amount (VND)</th>
+                                    <th style="width: 12%; padding-left: 15px;" data-i18n="col_remarks">Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="a4-included-tbody">
+                                <!-- Dynamically inserted -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" style="text-align: right; font-weight: bold; border-top: 2px solid #000;">TOTAL ESTIMATE AMOUNT:</td>
+                                    <td id="print-total" style="text-align: right; font-weight: bold; font-size: 14px; white-space: nowrap; border-top: 2px solid #000; color: #d32f2f;">$0.00 USD</td>
+                                    <td id="print-total-remaining-cols" colspan="2" style="border-top: 2px solid #000;"></td>
+                                </tr>
+                                <tr id="print-total-vnd-row" style="display: none;">
+                                    <td colspan="3" style="text-align: right; font-weight: bold; font-style: italic;">TOTAL ESTIMATE AMOUNT IN VND:</td>
+                                    <td></td>
+                                    <td id="print-total-vnd" style="text-align: right; font-weight: bold; font-size: 13px; font-style: italic; white-space: nowrap; color: #d32f2f;">0 VND</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div id="a4-excluded-section">
+                            <h3 class="mt-4" data-i18n="print_exc">OPTIONAL / CONTINGENCY QUOTATION (EXCLUDED FROM TOTAL)</h3>
+                            <table class="a4-grid-table excluded-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;">No.</th>
+                                        <th style="width: 45%;" data-i18n="col_desc">Description (Tham khảo / Ký quỹ)</th>
+                                        <th data-i18n="col_basis">Remarks / Basis</th>
+                                        <th style="text-align: right;" data-i18n="col_amount">Est. Ref Amount (USD)</th>
+                                        <th style="text-align: right; width: 15%;" data-i18n="col_amount_vnd">Est. Ref Amount (VND)</th>
+                                        <th style="width: 8%; padding-left: 15px;" data-i18n="col_remarks">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="a4-excluded-tbody">
+                                    <!-- Dynamically inserted -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="a4-footer" style="display: flex; justify-content: space-between; font-size: 11px; margin-top: 25px; margin-bottom: 10px;">
+                        <div class="terms" style="flex: 1; padding-right: 20px;">
+                            <p style="margin-bottom: 8px;"><strong><u>REMARKS:</u></strong></p>
+                            <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 15px; font-style: italic; color: #1e293b; line-height: 1.6;">
+                                <li>This estimate checks references only.</li>
+                                <li>Actual disbursement may vary.</li>
+                                <li>Charges based on the government tariff will be invoiced as disbursements.</li>
+                                <li>The Owner shall settle all tax payments related to the temporary import and re-export of DO and FO.</li>
+                                <li>Other charges (agency fees, customs clearance fees, other service fees, etc.) are exclusive of VAT as per government regulations.</li>
+                            </ul>
+                            <p style="font-weight: bold; margin-bottom: 6px; color: #0f172a;">Please remit funds to the beneficiary account detailed below:</p>
+                            <div style="font-style: italic; color: #1e293b; line-height: 1.5;">
+                                <div id="print-bank-beneficiary">Beneficiary Name: BLC Marine Services Joint Stock Company</div>
+                                <div id="print-bank-account">Account Number (USD): 040116776555</div>
+                                <div id="print-bank-name">Bank Name: Saigon Thuong Tin Commercial Joint Stock Bank</div>
+                                <div id="print-bank-swift">SWIFT Code: SGTTVNVX</div>
+                                <div id="print-bank-branch">Branch: Quang Ngai</div>
+                            </div>
+                        </div>
+                        
+                        <div class="signature" style="width: 250px; text-align: center; display: flex; flex-direction: column; align-items: center; padding-top: 10px;">
+                            <strong style="margin-bottom: 5px; font-size: 12px;">For BLC Marine Services JSC</strong>
+                            <!-- Space for stamp/signature -->
+                            <div class="signature-stamp-placeholder" style="height: 110px; width: 100%; display: flex; justify-content: center; align-items: center; position: relative;">
+                                <img src="signature.png" alt="Stamp and Signature" style="max-height: 140px; position: absolute; top: -15px; mix-blend-mode: multiply;">
+                            </div>
+                            <strong style="border-bottom: 1px solid #111827; padding-bottom: 3px; margin-bottom: 3px; width: 100%; font-size: 11px;">MR. LE THANH TRUNG - Director</strong>
+                            <span style="font-style: italic; font-size: 10px; color: #475569;">Authorized Signature</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; font-weight: bold; color: #ea580c; font-size: 11px; letter-spacing: 1px; padding-top: 15px; margin-top: 10px; font-family: sans-serif;">
+                        BUILDING TRUST - LEADING INNOVATION - CHARTING SUCCESS
+                    </div>
+                </div> <!-- End a4-sheet -->
+                </div> <!-- End a4-sheet-container -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Inject Translations Dictionary -->
+    <script src="./translations.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>

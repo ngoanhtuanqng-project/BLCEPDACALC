@@ -1,0 +1,205 @@
+const TRANSLATIONS = {
+    en: {
+        // Layout
+        'app_title': 'EPDA Calculation',
+        'badge_status': 'BLC Tools Standard Data',
+        'search_placeholder': 'Filter costs, items...',
+        'num_holds': 'Number of Holds',
+        'fuel_consumed': 'Fuel Consumed (DO&FO)',
+        
+        // Vessel Inputs
+        'port_of_call': 'Port of Call',
+        'purpose': 'Purpose',
+        'bank_account': 'Bank Account',
+        'vessel_name': 'Vessel Name',
+        'vessel_type': 'Vessel Type',
+        'grt': 'GRT (Gross Tonnage)',
+        'berth_stay': 'Berth Stay (Hours)',
+        'anchorage': 'Anchorage (Hours)',
+        'pilot_distance': 'Pilot Distance',
+        'ex_rate': 'Exchange Rate',
+        'trip_dir': 'Trip Direction',
+        
+        // Buttons
+        'btn_add': 'Add Item',
+        'btn_export': 'Export A4 PDF',
+        'btn_save_draft': 'Save Draft',
+        'btn_load_draft': 'Load Draft',
+        'btn_draft': 'Save Draft',
+
+        // Table
+        'table_title': 'EPDA Items Breakdown',
+        'table_subtitle': 'Detailed BLC port disbursement calculation (Toggle left switch to include)',
+        'include_total': 'Include<br>in Total',
+        'col_desc': 'Description',
+        'col_basis': 'Basis / Calculation Formula',
+        'col_tariff': 'Tariff Rate (USD)',
+        'col_amount': 'Est. Amount (USD)',
+        'col_amount_vnd': 'EST. AMOUNT (VND)',
+        'col_remarks': 'Remarks',
+        'col_status': 'Status & Category',
+        'add_item': 'Add Item',
+        
+        // Modal Print
+        'print_particulars': 'Vessel & Call Particulars',
+        'print_charges': 'Port Charges Breakdown',
+        'print_inc': 'Included Charges (Payable by Owners)',
+        'print_exc': 'Excluded / Reference Charges',
+        'print_total': 'Total Estimated EPDA',
+        'print_sig_1': 'Prepared by',
+        'print_sig_2': 'Reviewed by',
+        'print_terms': 'Standard Port Terms apply. All calculations are subject to final port tariffs.',
+        
+        // Categories
+        'cat_all': 'All',
+        'cat_port': 'Port charges and dues',
+        'cat_berth': 'Berth Charges',
+        'cat_pilot': 'Pilotage dues',
+        'cat_tugboat': 'Tugboat',
+        'cat_gasfree': 'Gas free Certificate',
+        'cat_agency': 'Agency Fee',
+        'cat_customs': 'Customs clearance fees',
+        'cat_bunker': 'Bunker survey',
+        'cat_fuel_tax': 'Fuel Tax',
+        'cat_fuel_deposit': 'Fuel Deposit Tax',
+        
+        // Items
+        'item_tonnage': 'Tonnage charges',
+        'item_clearance': 'Formality fee',
+        'item_navaid': 'Navigation Aid dues',
+        'item_anchorage': 'Anchorage fee',
+        'item_berthage': 'Berthage charge',
+        'item_mooring': 'Mooring & Unmooring due',
+        'item_garbage': 'Garbage disposal fee',
+        'item_pilotage': 'Pilot due',
+        'item_tugboat': 'Tugboat fee',
+        'item_gasfree': 'Gas-free inspection and certification',
+        'item_quar_med': 'Quarantine fee',
+        'item_quar_ani': 'Animal Quarantine',
+        'item_quar_plant': 'Plant Quarantine',
+        'item_agency': 'Agency Fee',
+        'item_transport': 'Transportation Fee',
+        'item_customs_clearance': 'Customs Clearance (Import-Export)',
+        'item_tax_refund': 'Tax Refund',
+        'item_bunker_onhire': 'On-hire bunker survey (included service boat)',
+        'item_bunker_offhire': 'Off-hire bunker survey at dock',
+        'item_fuel_tax': 'Tax for DO & FO (Using at dock)',
+        'item_fuel_deposit': 'Estimated tax amount for temporary import and re-export of DO & FO',
+        
+        // Basis Strings (Dynamic chunks)
+        'b_trips': 'trips',
+        'b_trip': 'trip',
+        'b_in_out': '(In/Out)',
+        'b_inward': '(Inward)',
+        'b_outward': '(Outward)',
+        'b_holds': 'holds',
+        'b_hours': 'hours',
+        'b_applied_min': '(Applied Min $600)',
+        'b_fixed': 'Fixed fee per vessel call',
+        'b_lumpsum_customs': 'Lumpsum for customs clearance purpose',
+        'b_estimated': 'Estimated'
+    },
+    vi: {
+        // Layout
+        'app_title': 'Tính toán EPDA',
+        'badge_status': 'Dữ liệu chuẩn BLC Tools',
+        'search_placeholder': 'Lọc chi phí, cảng vụ...',
+        'num_holds': 'Số lượng Hầm (Holds)',
+        'fuel_consumed': 'Tiêu thụ Dầu (Fuel Cons.)',
+        
+        // Vessel Inputs
+        'port_of_call': 'Cảng Ghé (Port of Call)',
+        'purpose': 'Mục Đích (Purpose)',
+        'bank_account': 'Tài khoản (Bank)',
+        'vessel_name': 'Tên Tàu (Vessel Name)',
+        'vessel_type': 'Loại Tàu (Vessel Type)',
+        'grt': 'Trọng tải (GRT)',
+        'berth_stay': 'Giờ nằm cầu (Berth Stay)',
+        'anchorage': 'Giờ neo phao (Anchorage)',
+        'pilot_distance': 'K.cách Hoa tiêu (NM)',
+        'ex_rate': 'Tỷ Giá (Exchange Rate)',
+        'trip_dir': 'Lượt Tàu (Trip Direction)',
+        
+        // Buttons
+        'btn_add': 'Thêm Phí',
+        'btn_export': 'Xuất A4 PDF',
+        'btn_save_draft': 'Lưu Bản Nháp (.epda)',
+        'btn_load_draft': 'Tải Bản Nháp (.epda)',
+        'btn_draft': 'Lưu Bản Nháp',
+
+        // Table
+        'table_title': 'Bảng Kê Chi Tiết EPDA',
+        'table_subtitle': 'Chi tiết định mức phí cảng vụ (Bật/tắt công tắc bên trái để tính vào tổng)',
+        'include_total': 'Bao Gồm<br>Vào Tổng',
+        'col_desc': 'Hạng Mục Phí (Description)',
+        'col_basis': 'Công Thức Tính (Basis)',
+        'col_tariff': 'Đơn Giá (Tariff Rate)',
+        'col_amount': 'Est. Amount (USD)',
+        'col_amount_vnd': 'EST. AMOUNT (VND)',
+        'col_remarks': 'Ghi Chú (Remarks)',
+        'col_status': 'Trạng thái & Phân loại',
+        'add_item': 'Thêm Chi Phí',
+        
+        // Modal Print
+        'print_particulars': 'Thông Tin Tàu & Chuyến Đi',
+        'print_charges': 'Bảng Kê Chi Phí Cảng Vụ',
+        'print_inc': 'Các Phí Bao Gồm (Chủ tàu thanh toán)',
+        'print_exc': 'Các Phí Không Bao Gồm / Tham Khảo',
+        'print_total': 'Tổng Dự Toán EPDA',
+        'print_sig_1': 'Người Lập Biểu',
+        'print_sig_2': 'Người Kiểm Duyệt',
+        'print_terms': 'Áp dụng các điều khoản cảng vụ tiêu chuẩn. Kết quả tính toán có thể thay đổi dựa trên hóa đơn thực tế.',
+        
+        // Categories
+        'cat_all': 'Tất cả',
+        'cat_port': 'Cảng Vụ',
+        'cat_berth': 'Cầu Bến',
+        'cat_pilot': 'Hoa Tiêu',
+        'cat_tugboat': 'Lai Dắt',
+        'cat_gasfree': 'Cấp Chứng Nhận Gas-free',
+        'cat_agency': 'Đại Lý',
+        'cat_customs': 'Phí Hải Quan',
+        'cat_bunker': 'Giám Định Nhiên Liệu',
+        'cat_fuel_tax': 'Thuế Nhiên Liệu',
+        'cat_fuel_deposit': 'Thuế Tạm Nhập Tái Xuất',
+        
+        // Items
+        'item_tonnage': 'Phí Trọng Tải',
+        'item_clearance': 'Phí Thủ Tục',
+        'item_navaid': 'Phí Bảo Đảm Hàng Hải',
+        'item_anchorage': 'Phí Neo Đậu Phao/Khu Neo',
+        'item_berthage': 'Phí Neo Đậu Cầu Bến',
+        'item_mooring': 'Phí Buộc/Cởi Dây',
+        'item_garbage': 'Phí Thu Gom Rác Thải',
+        'item_pilotage': 'Phí Hoa Tiêu',
+        'item_tugboat': 'Phí Lai Dắt',
+        'item_gasfree': 'Giám định và cấp chứng nhận Gas-free',
+        'item_quar_med': 'Kiểm Dịch Y Tế',
+        'item_quar_ani': 'Kiểm Dịch Động Vật',
+        'item_quar_plant': 'Kiểm Dịch Thực Vật',
+        'item_agency': 'Phí Đại Lý',
+        'item_transport': 'Phí Di Chuyển',
+        'item_customs_clearance': 'Thủ Tục Hải Quan (Xuất-Nhập)',
+        'item_tax_refund': 'Hoàn Thuế',
+        'item_bunker_onhire': 'Giám định On-hire (bao gồm cano)',
+        'item_bunker_offhire': 'Giám định Off-hire tại cầu cảng',
+        'item_fuel_tax': 'Thuế tiêu thụ nhiên liệu DO & FO',
+        'item_fuel_deposit': 'Thuế tạm nhập tái xuất nhiên liệu DO & FO (Ước tính)',
+        
+        // Basis Strings (Dynamic chunks)
+        'b_trips': 'lượt',
+        'b_trip': 'lượt',
+        'b_in_out': '(Vào/Ra)',
+        'b_inward': '(Lượt Vào)',
+        'b_outward': '(Lượt Ra)',
+        'b_holds': 'hầm',
+        'b_hours': 'giờ',
+        'b_applied_min': '(Áp dụng Min $600)',
+        'b_fixed': 'Phí cố định cho chuyến tàu',
+        'b_lumpsum_customs': 'Phí Lumpsum cho mục đích hải quan',
+        'b_estimated': 'Ước tính'
+    }
+};
+
+// Just a placeholder since the file has many lines, I will use replace later if I need to but for now I can skip translating if it's not strictly necessary. Let's do it cleanly.
+
