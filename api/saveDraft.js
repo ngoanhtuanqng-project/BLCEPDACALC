@@ -1,9 +1,4 @@
-import { Redis } from '@upstash/redis';
-
-const redis = new Redis({
-  url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
-  token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
-});
+import { put } from '@vercel/blob';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -18,18 +13,25 @@ export default async function handler(req, res) {
     }
     
     const timestamp = Date.now();
-    const safeVessel = draftData.vesselName.replace(/[^a-z0-9]/gi, '_');
-    const draftId = `draft_${safeVessel}_${timestamp}`;
+    const safeVessel = (draftData.vesselName || 'Unnamed').replace(/[^a-z0-9]/gi, '-');
+    const safePort = (draftData.port || 'Unknown').replace(/[^a-z0-9]/gi, '-');
+    
+    // Encode metadata into the filename for easy listing
+    // Format: draft__[vessel]__[port]__[timestamp].json
+    const draftId = `draft__${safeVessel}__${safePort}__${timestamp}.json`;
     
     draftData.id = draftId;
     draftData.savedAt = new Date().toISOString();
     
-    // Save into a Redis Hash map called 'epda_drafts'
-    await redis.hset('epda_drafts', { [draftId]: draftData }); // Upstash hset serializes objects automatically
+    // Save to Vercel Blob
+    const blob = await put(draftId, JSON.stringify(draftData), { 
+      access: 'public',
+      addRandomSuffix: false // Use exact filename so we can parse it later
+    });
     
-    return res.status(200).json({ success: true, id: draftId, message: 'Saved successfully' });
+    return res.status(200).json({ success: true, id: draftId, url: blob.url, message: 'Saved successfully' });
   } catch (error) {
-    console.error('Error saving draft:', error);
+    console.error('Error saving draft to blob:', error);
     return res.status(500).json({ error: 'Lỗi máy chủ (Internal Server Error)' });
   }
 }

@@ -1,9 +1,4 @@
-import { Redis } from '@upstash/redis';
-
-const redis = new Redis({
-  url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
-  token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
-});
+import { list } from '@vercel/blob';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -11,21 +6,29 @@ export default async function handler(req, res) {
   }
   
   try {
-    // Get all drafts from the Hash
-    const drafts = await redis.hgetall('epda_drafts');
+    const { blobs } = await list({ prefix: 'draft__' });
     
-    if (!drafts) {
-      return res.status(200).json([]);
-    }
-    
-    // Format into an array and sort by savedAt desc
-    const draftList = Object.values(drafts).sort((a, b) => {
-      return new Date(b.savedAt) - new Date(a.savedAt);
-    });
+    const draftList = blobs.map(blob => {
+      // Parse filename: draft__VESSEL__PORT__TIMESTAMP.json
+      const filename = blob.pathname.replace('.json', '');
+      const parts = filename.split('__');
+      
+      const vesselName = parts[1] || 'Unknown';
+      const port = parts[2] || 'Unknown';
+      const timestamp = parts[3] || Date.now();
+      
+      return {
+        id: blob.pathname,
+        url: blob.url,
+        vesselName: vesselName.replace(/-/g, ' '),
+        port: port.replace(/-/g, ' '),
+        savedAt: new Date(Number(timestamp)).toISOString()
+      };
+    }).sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
     
     return res.status(200).json(draftList);
   } catch (error) {
-    console.error('Error fetching drafts:', error);
+    console.error('Error fetching blobs:', error);
     return res.status(500).json({ error: 'Lỗi máy chủ (Internal Server Error)' });
   }
 }
