@@ -874,13 +874,13 @@ document.addEventListener('DOMContentLoaded', () => {
             drafts.forEach(draft => {
                 const date = new Date(draft.savedAt).toLocaleString('vi-VN');
                 const card = document.createElement('div');
-                card.style.cssText = 'padding: 15px; background: white; border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; justify-content: space-between; align-items: center;';
+                card.style.cssText = 'padding: 15px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; justify-content: space-between; align-items: center;';
                 card.onmouseover = () => card.style.borderColor = 'var(--cyan-neon)';
                 card.onmouseout = () => card.style.borderColor = 'var(--border-color)';
                 
                 card.innerHTML = `
                     <div>
-                        <strong style="display: block; font-size: 16px; margin-bottom: 5px;">${draft.vesselName || 'Unnamed Vessel'}</strong>
+                        <strong style="display: block; font-size: 16px; margin-bottom: 5px; color: #3b82f6;">${draft.vesselName || 'Unnamed Vessel'}</strong>
                         <span style="font-size: 12px; color: var(--text-muted);">Port: ${draft.port || 'N/A'} | Saved: ${date}</span>
                     </div>
                     <button class="btn btn-primary btn-sm">Load</button>
